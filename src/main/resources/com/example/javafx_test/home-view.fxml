@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.javafx_test.HelloController">
+    <top>
+        <VBox>
+            <MenuBar>
+                <menus>
+                    <Menu text="Fichier">
+                        <items>
+                            <MenuItem text="Nouveau" />
+                            <MenuItem text="Ouvrir" />
+                            <MenuItem text="Enregistrer" />
+                            <MenuItem text="Quitter" onAction="#exit" />
+                        </items>
+                    </Menu>
+                    <Menu text="Edit">
+                        <items>
+                            <MenuItem text="Ajouter une recette" />
+                            <MenuItem text="Modifier la recette" />
+                            <MenuItem text="Supprimer la recette" />
+                        </items>
+                    </Menu>
+                    <Menu text="Help">
+                        <items>
+                            <MenuItem text="Guide d'utilisation" />
+                            <MenuItem text="A propos" onAction="#displayAbout" />
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="12.0">
+            <padding>
+                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+            </padding>
+            <VBox prefWidth="220.0" spacing="8.0">
+                <ListView VBox.vgrow="ALWAYS" fx:id="recettes" />
+            </VBox>
+            <VBox prefWidth="540.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                <Label text="Recipe Preview" />
+                <TextArea fx:id="preview" editable="false" promptText="Selectionnez une recette" wrapText="true" VBox.vgrow="ALWAYS" />
+            </VBox>
+            <VBox prefWidth="520.0" spacing="8.0">
+                <Label text="Recipe Details" />
+                <TextField promptText="Title" fx:id="title" />
+                <TextArea prefRowCount="8" promptText="Ingredients" wrapText="true" fx:id="ingredients" />
+                <TextArea prefRowCount="12" promptText="Instructions" wrapText="true" VBox.vgrow="ALWAYS" fx:id="instructions" />
+                <TextField promptText="Preparation Time" fx:id="preparationTime" />
+                <HBox spacing="10.0">
+                    <Button mnemonicParsing="false" text="Add" onAction="#addRecipe" />
+                    <Button fx:id="editButton" mnemonicParsing="false" text="Edit" onAction="#editRecipe" />
+                    <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" onAction="#deleteRecipe" />
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10.0">
+            <padding>
+                <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+            </padding>
+            <Label fx:id="status" text="Application prete" />
+        </HBox>
+    </bottom>
+</BorderPane>
